@@ -58,7 +58,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#venue">Venue</a></li>
     </ul>
-    <a class="pickct" href="#picks" id="navPicks">My picks 0</a>
+    <a class="pickct" href="#picks" id="navPicks" hidden>My picks 0</a>
   </div>
 </nav>
 
@@ -122,7 +122,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
   </div>
   <div class="wrap">
     <div class="hero-cta">
-      <a class="btn" href="#schedule">Build your schedule</a>
+      <a class="btn" href="#schedule">Schedule</a>
       <a class="btn alt" href="#abstracts">Call for papers</a>
       <a class="btn ghost" href="#register">Register</a>
     </div>
@@ -189,6 +189,9 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 .tabs button small{display:block;font:500 13px/1.2 var(--font);margin-top:6px}
 .tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
 .note{font-size:14px;margin:14px 0 0;max-width:70ch}
+.tba{border:var(--rule);background:var(--yellow);padding:clamp(24px,4vw,56px) var(--gutter);display:grid;gap:12px}
+.tba strong{font-weight:900;font-size:clamp(40px,8vw,112px);letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
+.tba p{font-size:18px;max-width:52ch;font-weight:500}
 .day{border:var(--rule);border-top:0}
 .sess{border-bottom:var(--rule);background:var(--ink);color:var(--paper);padding:10px var(--gutter);display:flex;justify-content:space-between;gap:12px}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter);padding:18px var(--gutter);border-bottom:var(--rule);align-items:start}
@@ -208,6 +211,13 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 <section class="s" id="schedule">
   <div class="wrap">
     <div class="sh"><div class="no">02</div><h2>Schedule by day</h2></div>
+    <div class="tba">
+      <span class="label">Coming soon</span>
+      <strong>To be announced</strong>
+      <p>The conference runs on Thursday 25 and Friday 26 February 2027. The detailed schedule by day will be published here.</p>
+    </div>
+    <!-- Schedule is hidden while it is to be announced. To show it again, remove the "hidden" attribute below, on the My picks link in the top bar and on the #picks section. -->
+    <div id="schedFull" hidden>
     <div class="tabs" role="tablist" aria-label="Conference day">
       <button role="tab" id="tab1" aria-selected="true" aria-controls="day1" data-day="1">Day 1 · Thu 25 Feb<small>Workshops, expert talk, immersion</small></button>
       <button role="tab" id="tab2" aria-selected="false" aria-controls="day2" data-day="2">Day 2 · Fri 26 Feb<small>Papers, posters, panel</small></button>
@@ -215,6 +225,7 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
     <div class="day" id="day1" role="tabpanel" aria-labelledby="tab1"></div>
     <div class="day" id="day2" role="tabpanel" aria-labelledby="tab2" hidden></div>
     <p class="note"><b>Provisional.</b> The five sessions and their order are set. Clock times, rooms and session titles are placeholders until the final programme is released. Star a session to save it to My picks.</p>
+    </div>
   </div>
 </section>
 
@@ -503,7 +514,7 @@ footer{background:var(--ink);color:var(--paper);padding:28px 0;font-size:14px}
 footer img{height:48px;width:auto;vertical-align:middle;margin-right:12px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
-<section id="picks">
+<section id="picks" hidden>
   <div class="wrap">
     <p class="label" style="margin-bottom:10px">Saved in this browser</p>
     <h2>My picks</h2>
