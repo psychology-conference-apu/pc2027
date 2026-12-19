@@ -54,7 +54,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
       <li><a href="#highlights">Highlights</a></li>
       <li><a href="#speakers">Speakers</a></li>
       <li><a href="#register">Register</a></li>
-      <li><a href="#abstracts">Abstracts</a></li>
+      <li><a href="#abstracts">Call for papers</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#venue">Venue</a></li>
     </ul>
@@ -81,6 +81,15 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
 .m-theme strong{display:block;font-size:clamp(22px,2.6vw,36px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:12px}
 .m-where{grid-column:span 3;background:var(--red);color:#fff}
 .m-where strong{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;line-height:1.05;margin-top:12px}
+.cd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:var(--rule);border-bottom:var(--rule);background:var(--yellow)}
+.cd>div{padding:18px var(--gutter);border-right:var(--rule)}
+.cd>div:last-child{border-right:0}
+.cd-l{grid-column:span 4;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.cd-s{font-weight:700;font-size:15px}
+.cd-c{grid-column:span 2;display:flex;flex-direction:column;gap:6px}
+.cd-c strong{font-weight:900;font-size:clamp(36px,5.5vw,76px);letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.cd-msg{grid-column:span 8;font-weight:900;font-size:clamp(24px,3.5vw,44px);letter-spacing:-.03em;display:flex;align-items:center}
+@media (max-width:860px){.cd-l{grid-column:1/-1;border-right:0;border-bottom:var(--rule)}.cd-c{grid-column:span 3;padding:14px 10px 14px var(--gutter)}.cd-msg{grid-column:1/-1}}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;padding:20px 0}
 .edition{font-weight:500;max-width:60ch;margin-bottom:8px}
 @media (max-width:860px){
@@ -104,10 +113,17 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
     <div class="m-theme"><span class="label">Theme</span><strong>Psychology and Contemporary Society</strong></div>
     <div class="m-where"><span class="label">Hosted by</span><strong>Azim Premji University, Bengaluru</strong></div>
   </div>
+  <div class="cd" role="timer" aria-label="Time until the conference opens">
+    <div class="cd-l"><span class="label">Countdown to opening</span><span class="cd-s">Thu 25 Feb 2027, 9:00 AM IST</span></div>
+    <div class="cd-c"><strong id="cd-d">--</strong><span class="label">Days</span></div>
+    <div class="cd-c"><strong id="cd-h">--</strong><span class="label">Hours</span></div>
+    <div class="cd-c"><strong id="cd-m">--</strong><span class="label">Minutes</span></div>
+    <div class="cd-c"><strong id="cd-s">--</strong><span class="label">Seconds</span></div>
+  </div>
   <div class="wrap">
     <div class="hero-cta">
       <a class="btn" href="#schedule">Build your schedule</a>
-      <a class="btn alt" href="#abstracts">Submit an abstract</a>
+      <a class="btn alt" href="#abstracts">Call for papers</a>
       <a class="btn ghost" href="#register">Register</a>
     </div>
   </div>
@@ -127,7 +143,13 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 .about-r b{display:block;font-weight:800;margin-bottom:2px}
 .focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .focus span{border:var(--rule);padding:8px 12px;font-weight:700;font-size:14px;background:var(--paper)}
-@media (max-width:900px){.about-l,.about-r{grid-column:1/-1}}
+.inst{margin-top:clamp(32px,5vw,64px);border-top:var(--rule);padding-top:clamp(24px,3vw,40px)}
+.inst h3{grid-column:span 4;font-size:clamp(26px,3.2vw,44px);text-transform:uppercase}
+.inst .col{grid-column:span 4}
+.inst .col .label{display:inline-block;background:var(--ink);color:#fff;padding:6px 10px;margin-bottom:14px}
+.inst .col:nth-of-type(2) .label{background:var(--violet)}
+.inst .col p{font-size:16px;max-width:60ch}
+@media (max-width:900px){.about-l,.about-r,.inst h3,.inst .col{grid-column:1/-1}}
 </style>
 <section class="s" id="about">
   <div class="wrap">
@@ -145,6 +167,17 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
         <div><b>Who should come</b>UG and PG students, PhD scholars, practitioners and faculty in psychology and allied disciplines</div>
         <div><b>Mode</b>In person only. There is no hybrid option at this time.</div>
       </aside>
+    </div>
+    <div class="grid inst" id="university">
+      <h3>About Azim Premji University and the Psychology Programme</h3>
+      <div class="col">
+        <span class="label">The university</span>
+        <p>Established in 2010 by the Azim Premji Foundation, Azim Premji University (APU) is a private, non-profit institution dedicated to social change. It espouses a strong commitment to education, sustainability, and social justice, and offers interdisciplinary programs that prepare students for impactful careers in the social sector.</p>
+      </div>
+      <div class="col">
+        <span class="label">The B.Sc. in Psychology</span>
+        <p>Our B.Sc. in Psychology is designed to equip students with a profound understanding of the mind and behaviour. Our approach is interdisciplinary and research-forward, with emphasis on both Indian and global contexts. The programme offers holistic training in screening, experiments, and programming, ensuring students are well-versed in both theoretical and practical aspects of psychology.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -186,27 +219,25 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 </section>
 
 <style>
-.hl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border:var(--rule)}
-.hl article{padding:24px var(--gutter) 28px;border-right:var(--rule);border-bottom:var(--rule);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.hl .c1{grid-column:span 4;background:var(--yellow)}
-.hl .c2{grid-column:span 4;background:var(--blue);color:#fff}
-.hl .c3{grid-column:span 4;background:var(--red);color:#fff;border-right:0}
-.hl .c4{grid-column:span 6;border-bottom:0}
-.hl .c5{grid-column:span 6;border-right:0;border-bottom:0;background:var(--violet);color:#fff}
-.hl .n{font-weight:900;font-size:64px;letter-spacing:-.05em;line-height:.8}
-.hl h3{font-size:clamp(26px,3vw,40px);text-transform:uppercase;margin-bottom:10px}
-.hl p{font-size:15px;max-width:44ch}
-@media (max-width:900px){.hl article{grid-column:1/-1!important;border-right:0;min-height:0}.hl .c5{border-bottom:0}.hl .c4{border-bottom:var(--rule)}}
+.hl{border:var(--rule);background:#fff}
+.hr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-bottom:var(--rule)}
+.hr:last-child{border-bottom:0}
+.hr>*{padding:22px var(--gutter)}
+.hr .n{grid-column:span 2;font-weight:900;font-size:clamp(48px,7vw,104px);letter-spacing:-.05em;line-height:.8;border-right:var(--rule)}
+.hr h3{grid-column:span 4;font-size:clamp(22px,2.6vw,36px);text-transform:uppercase;border-right:var(--rule)}
+.hr p{grid-column:span 6;font-size:16px;line-height:1.55}
+.hr .c1{background:var(--yellow)}.hr .c2{background:var(--blue);color:#fff}.hr .c3{background:var(--red);color:#fff}.hr .c4{background:var(--teal);color:#fff}.hr .c5{background:var(--violet);color:#fff}
+@media (max-width:860px){.hr .n{grid-column:span 3}.hr h3{grid-column:span 9;border-right:0}.hr p{grid-column:1/-1;border-top:var(--rule)}}
 </style>
 <section class="s" id="highlights">
   <div class="wrap">
     <div class="sh"><div class="no">03</div><h2>Programme highlights</h2></div>
     <div class="hl">
-      <article class="c1"><div class="n">1</div><div><h3>Pre-conference workshops</h3><p>Hands-on sessions that open the conference and prepare participants for the days ahead.</p></div></article>
-      <article class="c2"><div class="n">2</div><div><h3>Expert talks</h3><p>Invited experts speak on the social and psychological sides of contemporary society.</p></div></article>
-      <article class="c3"><div class="n">3</div><div><h3>Immersion sessions</h3><p>Small-group sessions where students engage closely with experts and with lived experience.</p></div></article>
-      <article class="c4"><div class="n">4</div><div><h3>Oral papers and posters</h3><p>Students, scholars, practitioners and faculty present their research and get feedback from peers.</p></div></article>
-      <article class="c5"><div class="n">5</div><div><h3>Panel discussion</h3><p>A closing conversation on how to enhance social wellbeing in the current social climate.</p></div></article>
+      <article class="hr"><div class="n c1" aria-hidden="true">1</div><h3>Pre-conference workshops</h3><p>The first half of Day-1 of the conference begins with two parallel pre-conference workshops. The first workshop focuses on equipping students with the basic skills of using EEG and neurophysiological measures using the DIY Neuroscience kits and the second workshop facilitates them to use arts-based approaches to wellbeing using experiential theatre-based practices. Students can choose to attend any one of these workshops.</p></article>
+      <article class="hr"><div class="n c2" aria-hidden="true">2</div><h3>Expert talks</h3><p>The expert talks comprise doyens in the field of psychology and related fields where they share insights about their practice, current research scenario and the pathways to establish a career in their respective fields. These are sequential talks that offer an orientation to research and praxis in different fields.</p></article>
+      <article class="hr"><div class="n c3" aria-hidden="true">3</div><h3>Immersion / one-on-one interactive sessions</h3><p>These parallel sessions are designed for students to engage with the experts on a one-to-one basis and network with them. After listening to each speaker in the Expert Talks sessions, students can rotate between the rooms to interact with the experts and clarify their questions about professional issues in practice.</p></article>
+      <article class="hr"><div class="n c4" aria-hidden="true">4</div><h3>Oral papers and posters</h3><p>The oral paper and poster sessions showcase snippets of research by psychology students and professionals. These interactive sessions highlight different research topics and enable an intellectual exchange of ideas. Experts will be invited to review and evaluate the sessions, identifying the top two presentations in each of the categories.</p></article>
+      <article class="hr"><div class="n c5" aria-hidden="true">5</div><h3>Panel discussion</h3><p>The panel discussion includes a moderator and the experts from the previous sessions who will engage in critical discussions. These discussions encompass topics related to the theme of this year’s conference.</p></article>
     </div>
   </div>
 </section>
@@ -272,8 +303,9 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
       <aside class="reg-side">
         <h3>Status</h3>
         <ul>
-          <li>Registration fees: to be announced</li>
-          <li>Registration link and deadline: to be announced</li>
+          <li>Registration fee: Rs. 300 per participant</li>
+          <li>Registration link and details: to be shared closer to the conference dates</li>
+          <li>No on-the-spot registration. Every attendee, including presenters, must register in advance.</li>
           <li>Attendance is in person only</li>
         </ul>
         <p style="margin-top:14px;font-size:14px">Saving your category stores it in this browser only. It does not register you. Use the official registration link once it opens.</p>
@@ -283,67 +315,111 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 </section>
 
 <style>
-.ab-l{grid-column:span 5}
+.cf-lead{grid-column:span 7;font-size:clamp(20px,2.2vw,28px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.cf-lead p+p{margin-top:1em;font-size:17px;font-weight:400;line-height:1.5;letter-spacing:0;max-width:62ch}
+.dates{grid-column:span 5;border:var(--rule);background:var(--paper);align-self:start}
+.dates div{padding:14px 18px;border-bottom:var(--rule)}
+.dates div:last-child{border-bottom:0}
+.dates .label{display:block;margin-bottom:6px}
+.dates strong{font-weight:900;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1}
+.dates .hot{background:var(--ink);color:#fff}
+.cf2{margin-top:clamp(28px,4vw,48px)}
+.ab-l{grid-column:span 5;display:grid;gap:var(--gutter);align-content:start}
 .ab-r{grid-column:span 7}
-.ab-l ol{list-style:none;padding:0;border:var(--rule)}
-.ab-l li{padding:14px 18px;border-bottom:var(--rule);display:grid;grid-template-columns:36px 1fr;gap:10px;font-weight:500}
+.ab-l h3{font-size:28px;text-transform:uppercase;margin-bottom:14px}
+.ab-l ol{list-style:none;padding:0;border:var(--rule);background:var(--paper)}
+.ab-l li{padding:12px 18px;border-bottom:var(--rule);display:grid;grid-template-columns:36px 1fr;gap:10px;font-weight:700}
 .ab-l li:last-child{border-bottom:0}
 .ab-l li b{font-weight:900;color:var(--violet)}
-.ab-l h3{font-size:28px;text-transform:uppercase;margin-bottom:14px}
+.ab-l li small{display:block;font-weight:400;font-size:13px}
+.sub{border:var(--rule);background:var(--ink);color:#fff;padding:20px var(--gutter);display:grid;grid-template-columns:1fr 132px;gap:var(--gutter);align-items:center}
+.sub h3{font-size:22px;margin-bottom:10px}
+.sub .btn{background:var(--yellow);color:var(--ink);border-color:var(--yellow);margin:6px 0 10px}
+.sub small{display:block;font-size:13px;word-break:break-all}
+.sub img{width:132px;height:132px;display:block;image-rendering:pixelated;border:6px solid #fff;background:#fff}
 .form{border:var(--rule);padding:20px var(--gutter) 24px;background:#fff}
+.form h3{font-size:22px;text-transform:uppercase;margin-bottom:4px}
+.form .hint{font-size:14px;margin-bottom:16px}
 .form .f{display:grid;gap:6px;margin-bottom:16px}
-.form label,.form legend{font:700 13px/1 var(--font);text-transform:uppercase;letter-spacing:.08em}
-.form input[type=text],.form input[type=email],.form select,.form textarea{font:500 16px/1.4 var(--font);padding:12px;border:var(--rule);background:var(--paper);width:100%;border-radius:0}
-.form textarea{min-height:200px;resize:vertical}
+.form label,.form legend{font:700 13px/1.2 var(--font);text-transform:uppercase;letter-spacing:.08em}
+.form input[type=text],.form textarea{font:500 16px/1.4 var(--font);padding:12px;border:var(--rule);background:var(--paper);width:100%;border-radius:0}
+.form textarea{min-height:90px;resize:vertical}
 .form fieldset{border:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
-.form fieldset label{text-transform:none;letter-spacing:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.form fieldset label{text-transform:none;letter-spacing:0;font-size:16px;font-weight:500;display:flex;gap:8px;align-items:center}
 .form fieldset input{accent-color:var(--blue);width:20px;height:20px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.count{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.count.over{color:var(--red)}
+.count{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding:8px 12px;border:var(--rule);display:inline-block;background:var(--paper)}
+.count.over{background:var(--red);color:#fff}
+.count.ok{background:var(--teal);color:#fff}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-@media (max-width:900px){.ab-l,.ab-r{grid-column:1/-1}.two{grid-template-columns:1fr}}
+.notes{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}
+.notes>div{grid-column:span 6;border:var(--rule);padding:18px var(--gutter);background:var(--paper)}
+.notes>div:last-child{background:var(--ink);color:#fff}
+.notes b{display:block;margin-bottom:6px}
+@media (max-width:900px){.cf-lead,.dates,.ab-l,.ab-r,.notes>div{grid-column:1/-1}.sub{grid-template-columns:1fr}}
 </style>
 <section class="s" id="abstracts" style="background:var(--yellow)">
   <div class="wrap">
-    <div class="sh"><div class="no">06</div><h2>Abstract submission</h2></div>
+    <div class="sh"><div class="no">06</div><h2>Call for oral papers / posters</h2></div>
     <div class="grid">
+      <div class="cf-lead">
+        <p>We invite Psychology students (UG and PG), PhD Scholars, practitioners and faculty members to present their research work in the form of oral paper and poster presentation at the conference.</p>
+        <p>The papers/posters can be quantitative, qualitative or mixed-methods papers, completed or on-going research, review, conceptual or theoretical papers related to any of the broad themes of psychology, mental health, neurosciences and/or intersections with other disciplines.</p>
+      </div>
+      <div class="dates" aria-label="Key dates">
+        <div class="hot"><span class="label">Last date to submit the abstract</span><strong>25 January 2027</strong></div>
+        <div><span class="label">Acceptance communicated by</span><strong>15 February 2027</strong></div>
+        <div><span class="label">Paper / poster presentations</span><strong>26 February 2027</strong></div>
+      </div>
+    </div>
+    <div class="grid cf2">
       <div class="ab-l">
-        <h3>Who can submit</h3>
-        <ol>
-          <li><b>→</b><span>UG and PG students</span></li>
-          <li><b>→</b><span>PhD scholars</span></li>
-          <li><b>→</b><span>Practitioners</span></li>
-          <li><b>→</b><span>Faculty members from psychology and allied disciplines</span></li>
-        </ol>
-        <p style="margin-top:16px;font-size:15px">Work can be presented as an oral paper or a poster, and should connect to the conference theme and its focus areas. Word limit, deadline and submission address are to be announced. The word limit below is a drafting aid only.</p>
+        <div>
+          <h3>Abstract structure</h3>
+          <ol>
+            <li><b>1</b><span>Title of the paper/poster</span></li>
+            <li><b>2</b><span>Background/Context</span></li>
+            <li><b>3</b><span>Hypotheses/Research Questions</span></li>
+            <li><b>4</b><span>Methods</span></li>
+            <li><b>5</b><span>Findings/Conclusions</span></li>
+            <li><b>6</b><span>Keywords<small>3–5 keywords</small></span></li>
+          </ol>
+          <p style="margin-top:12px;font-size:15px;font-weight:700">The abstract should be around 150–200 words.</p>
+        </div>
+        <div class="sub">
+          <div>
+            <h3>Submit your abstract</h3>
+            <a class="btn" href="https://forms.gle/7n3ZzgfHBLh3sQJD7" target="_blank" rel="noopener">Open the abstract form</a>
+            <small>https://forms.gle/7n3ZzgfHBLh3sQJD7</small>
+            <small style="margin-top:8px">Or scan the QR code.</small>
+          </div>
+          <img src="assets/abstract-form-qr.png" width="132" height="132" alt="QR code linking to the abstract submission form">
+        </div>
       </div>
       <div class="ab-r">
         <form class="form" id="absForm" autocomplete="off">
-          <div class="two">
-            <div class="f"><label for="ab-name">Name</label><input type="text" id="ab-name"></div>
-            <div class="f"><label for="ab-email">Email</label><input type="email" id="ab-email"></div>
-          </div>
-          <div class="two">
-            <div class="f"><label for="ab-aff">Institution</label><input type="text" id="ab-aff"></div>
-            <div class="f"><label for="ab-role">Career stage</label>
-              <select id="ab-role"><option>UG student</option><option>PG student</option><option>PhD scholar</option><option>Practitioner</option><option>Faculty</option></select></div>
-          </div>
-          <div class="f"><fieldset><legend>Preferred format</legend>
+          <h3>Draft your abstract</h3>
+          <p class="hint">Write it here in the required structure, copy it, then paste it into the abstract form. Your draft is saved in this browser only.</p>
+          <div class="f"><fieldset><legend>Presentation format</legend>
             <label for="ab-oral"><input type="radio" name="fmt" id="ab-oral" checked> Oral paper</label>
             <label for="ab-poster"><input type="radio" name="fmt" id="ab-poster"> Poster</label></fieldset></div>
-          <div class="f"><label for="ab-theme">Focus area</label>
-            <select id="ab-theme"><option>Social identities</option><option>Social wellbeing</option><option>Social neuroscience</option><option>Social essentialism</option><option>Intersectionality</option><option>Lived experiences</option><option>Social determinants of mental health</option></select></div>
-          <div class="f"><label for="ab-title">Title</label><input type="text" id="ab-title"></div>
-          <div class="f"><label for="ab-text">Abstract</label><textarea id="ab-text"></textarea><span class="count" id="ab-count">0 words</span></div>
+          <div class="f"><label for="ab-title">Title of the paper/poster</label><input type="text" id="ab-title"></div>
+          <div class="f"><label for="ab-bg">Background/Context</label><textarea id="ab-bg"></textarea></div>
+          <div class="f"><label for="ab-rq">Hypotheses/Research Questions</label><textarea id="ab-rq"></textarea></div>
+          <div class="f"><label for="ab-me">Methods</label><textarea id="ab-me"></textarea></div>
+          <div class="f"><label for="ab-fi">Findings/Conclusions</label><textarea id="ab-fi"></textarea></div>
+          <div class="f"><label for="ab-kw">Keywords (3–5, separated by commas)</label><input type="text" id="ab-kw"></div>
+          <div class="f"><span class="count" id="ab-count" aria-live="polite">0 words · target 150–200</span></div>
           <div class="btns">
             <button class="btn" type="button" id="ab-copy">Copy abstract</button>
             <button class="btn ghost" type="button" id="ab-clear">Clear draft</button>
           </div>
           <p class="msg" id="ab-msg" role="status"></p>
-          <p style="font-size:14px">This page cannot send your abstract. Copy it and submit it through the official channel once announced. Your draft stays in this browser.</p>
         </form>
       </div>
+    </div>
+    <div class="notes">
+      <div><b>Poster details</b>Poster dimensions, design and other information will be shared with participants whose abstracts are selected for the conference.</div>
+      <div><b>Originality check</b>All abstracts will undergo a strict check for plagiarism and AI-generated content. If the abstract or the subsequent poster contains AI-generated information, it will be rejected.</div>
     </div>
   </div>
 </section>
@@ -363,12 +439,23 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
   <div class="wrap">
     <div class="sh"><div class="no">07</div><h2>FAQ</h2></div>
     <div class="faq">
-      <details open><summary>Is there a hybrid or online option?</summary><div class="ans">No. This is an in-person conference and a hybrid option is not currently available.</div></details>
-      <details><summary>Who can attend and present?</summary><div class="ans">Students (UG and PG), PhD scholars, practitioners and faculty members from psychology and allied disciplines are welcome to participate and share their research.</div></details>
+      <details open><summary>Is the conference only for students?</summary><div class="ans">While this is predominantly useful for students of psychology and allied fields, it is open to faculty/practitioners, and anyone genuinely interested in psychology.</div></details>
+      <details><summary>Can faculty/practitioners submit abstracts for the paper/poster session?</summary><div class="ans">This is primarily for psychology students, particularly focusing on UG, PG students and PhD scholars for them to showcase their research work. However, practitioners and faculty members are also welcome to present their work too.</div></details>
+      <details><summary>Can I submit more than one abstract for the paper/poster session?</summary><div class="ans">You can submit, however only one author can be the presenting author.</div></details>
+      <details><summary>When is the last date to submit the abstract for the paper/poster sessions?</summary><div class="ans">25th January 2027.</div></details>
+      <details><summary>Is there a registration fee to participate in the conference?</summary><div class="ans">Yes, the registration fee is Rs. 300 per participant. The details of the registration will be shared closer to the conference dates.</div></details>
+      <details><summary>Is there a fee for the pre-conference workshop?</summary><div class="ans">Yes, participants outside of Azim Premji University pay a participation fee for the pre-conference workshop. This will be shared closer to the conference dates.</div></details>
+      <details><summary>Will I get a certificate for attending the conference?</summary><div class="ans">Yes, you will get a certificate for attending the conference, pre-conference workshop and a certificate for presenting the paper/poster.</div></details>
+      <details><summary>Will Azim Premji University arrange the transportation and accommodation to students from outside of Bangalore?</summary><div class="ans">The travel (including outstation and local travel to and from the university to other parts of the city) and accommodation will have to be arranged by the participants. The university cannot provide assistance in this.</div></details>
+      <details><summary>Is on-the-spot registration available to attend the conference?</summary><div class="ans">No on-the-spot registrations are available. Prior registration is required.</div></details>
+      <details><summary>Can I attend this conference virtually?</summary><div class="ans">No, this is an in-person conference. We do not have hybrid options.</div></details>
+      <details><summary>Is there a separate fee for paper/poster presentation?</summary><div class="ans">No, there is no separate fee for paper/poster presentation. However, every presenter must register to attend the conference.</div></details>
+      <details><summary>Can I get a refund of the registration fee if I cannot participate?</summary><div class="ans">No, the registration fee, once paid cannot be refunded.</div></details>
+      <details><summary>We are submitting a paper/poster as a group, should everyone in the group register?</summary><div class="ans">Yes, every participant attending the conference has to register using the registration link.</div></details>
       <details><summary>What happens at the conference?</summary><div class="ans">Five sessions across two days: pre-conference workshops, expert talks, immersion sessions, oral paper and poster presentations, and a panel discussion.</div></details>
       <details><summary>What is the theme?</summary><div class="ans">Psychology and Contemporary Society. It covers social identities, social wellbeing, social neuroscience, social essentialism, intersectionality, lived experiences and social determinants of mental health.</div></details>
       <details><summary>Why is it student-centric?</summary><div class="ans">The programme is designed so that students engage directly with experts and reflect on how individuals and society interact, and on how to enhance social wellbeing.</div></details>
-      <details><summary>What are the fees and deadlines?</summary><div class="ans">Registration fees, the registration deadline and the abstract deadline have not been announced yet. Check the contact section for updates.</div></details>
+      <details><summary>Can I use AI to write my abstract or poster?</summary><div class="ans">No. All abstracts are checked strictly for plagiarism and AI-generated content, and an abstract or poster with AI-generated information will be rejected.</div></details>
     </div>
   </div>
 </section>
@@ -390,11 +477,11 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
     <div class="sh"><div class="no">08</div><h2>Venue and contact</h2></div>
     <div class="grid">
       <div class="vn">
-        <div><span class="label">Venue</span><span class="big">Azim Premji University, Bengaluru</span></div>
+        <div><b>Venue</b><a href="https://maps.app.goo.gl/zzuiQGAG9H8ttgBX6" target="_blank" rel="noopener">Azim Premji University, Bengaluru</a></div>
         <div><b>Dates</b>Thursday 25 and Friday 26 February 2027</div>
         <div><b>Organiser</b>Psychology Group, School of Humanities and Social Sciences</div>
-        <div><b>Campus, building and directions</b>To be announced. Please check before you travel.</div>
-        <div class="ct"><b>Contact</b>Email, phone and website details are to be announced. Replace this block with the official contact once confirmed.</div>
+        <div><b>Address</b>Burugunte Village, Survey No 66, Bikkanahalli Main Rd, Sarjapura, Bengaluru, Karnataka 562125<br><a class="btn alt" style="margin-top:14px" href="https://maps.app.goo.gl/zzuiQGAG9H8ttgBX6" target="_blank" rel="noopener">Open in Google Maps</a></div>
+        <div class="ct"><b>Contact</b>For more details, write to <a href="mailto:psychology-conference-sas@apu.edu.in">psychology-conference-sas@apu.edu.in</a></div>
       </div>
       <div class="map" aria-hidden="true"><span class="label">Bengaluru</span><span class="big">25<br>26<br>FEB</span></div>
     </div>
@@ -436,13 +523,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     1:[
       {sess:"Session 1 · Pre-conference workshops"},
       {id:"d1-reg",t:"09:00",k:"general",kl:"Arrival",h:"Registration and welcome",p:"Collect your badge and settle in. Opening remarks from the Psychology Group."},
-      {id:"d1-wa",t:"09:45",k:"workshop",kl:"Workshop",h:"Workshop A · topic to be announced",p:"Parallel pre-conference workshop for students and early researchers."},
-      {id:"d1-wb",t:"09:45",k:"workshop",kl:"Workshop",h:"Workshop B · topic to be announced",p:"Parallel pre-conference workshop for practitioners and faculty."},
+      {id:"d1-wa",t:"09:45",k:"workshop",kl:"Workshop",h:"Workshop A · EEG and neurophysiological measures",p:"Basic skills in using EEG and neurophysiological measures with DIY Neuroscience kits. Choose one workshop."},
+      {id:"d1-wb",t:"09:45",k:"workshop",kl:"Workshop",h:"Workshop B · Arts-based approaches to wellbeing",p:"Experiential theatre-based practices for wellbeing, running in parallel with Workshop A."},
       {id:"d1-lunch",t:"13:00",k:"general",kl:"Break",h:"Lunch break",p:"Time to meet other participants."},
       {sess:"Session 2 · Expert talk"},
       {id:"d1-talk",t:"14:00",k:"talk",kl:"Expert talk",h:"Keynote · Psychology and Contemporary Society",p:"An invited expert opens the theme. Speaker to be announced."},
       {sess:"Session 3 · Immersion sessions"},
-      {id:"d1-imm",t:"15:45",k:"immerse",kl:"Immersion",h:"Immersion session · students with experts",p:"Small groups work through social identities, intersectionality and lived experience with an expert."}
+      {id:"d1-imm",t:"15:45",k:"immerse",kl:"Immersion",h:"Immersion · one-on-one sessions with experts",p:"Rotate between rooms after each expert talk to ask the experts about professional issues in practice."}
     ],
     2:[
       {sess:"Session 4 · Oral paper and poster presentations"},
@@ -450,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       {id:"d2-poster",t:"11:30",k:"paper",kl:"Posters",h:"Poster presentations",p:"Walk the poster floor and talk to presenters."},
       {id:"d2-lunch",t:"13:00",k:"general",kl:"Break",h:"Lunch break",p:"Time to meet other participants."},
       {sess:"Session 5 · Panel discussion"},
-      {id:"d2-panel",t:"14:30",k:"panel",kl:"Panel",h:"Panel discussion · enhancing social wellbeing",p:"Panelists to be announced discuss ways to enhance social wellbeing in the current social climate."},
+      {id:"d2-panel",t:"14:30",k:"panel",kl:"Panel",h:"Panel discussion · Psychology and Contemporary Society",p:"A moderator and the experts from the earlier sessions discuss topics related to the conference theme."},
       {id:"d2-close",t:"16:15",k:"general",kl:"Close",h:"Closing remarks",p:"Reflections and next steps."}
     ]
   };
@@ -509,21 +596,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     store.set(REG,c.value); m.textContent="Saved: "+c.value+". Registration opens through the official link once announced.";
   });
   // abstract draft
-  var ids=["ab-name","ab-email","ab-aff","ab-role","ab-theme","ab-title","ab-text"], ab={};
+  var ids=["ab-title","ab-bg","ab-rq","ab-me","ab-fi","ab-kw"], body=["ab-bg","ab-rq","ab-me","ab-fi"], ab={};
   try{ab=JSON.parse(store.get(ABS)||"{}")}catch(e){ab={}}
-  ids.forEach(function(i){var el=document.getElementById(i);if(ab[i]!=null)el.value=ab[i];el.addEventListener("input",function(){ab[i]=el.value;ab.fmt=document.getElementById("ab-poster").checked?"Poster":"Oral paper";store.set(ABS,JSON.stringify(ab));count()})});
+  function fmt(){return document.getElementById("ab-poster").checked?"Poster":"Oral paper"}
+  function persist(){ab.fmt=fmt();store.set(ABS,JSON.stringify(ab))}
+  function count(){
+    var w=body.reduce(function(n,i){return n+document.getElementById(i).value.trim().split(/\s+/).filter(Boolean).length},0),c=document.getElementById("ab-count");
+    c.textContent=w+" words · target 150\u2013200";
+    c.className="count"+(w>200?" over":(w>=150?" ok":""));
+  }
+  ids.forEach(function(i){var el=document.getElementById(i);if(ab[i]!=null)el.value=ab[i];el.addEventListener("input",function(){ab[i]=el.value;persist();count()})});
   if(ab.fmt==="Poster")document.getElementById("ab-poster").checked=true;
-  ["ab-oral","ab-poster"].forEach(function(i){document.getElementById(i).addEventListener("change",function(){ab.fmt=document.getElementById("ab-poster").checked?"Poster":"Oral paper";store.set(ABS,JSON.stringify(ab))})});
-  var LIMIT=300;
-  function count(){var w=document.getElementById("ab-text").value.trim().split(/\s+/).filter(Boolean).length,c=document.getElementById("ab-count");c.textContent=w+" words · drafting guide "+LIMIT;c.className="count"+(w>LIMIT?" over":"")}
+  ["ab-oral","ab-poster"].forEach(function(i){document.getElementById(i).addEventListener("change",persist)});
   count();
   document.getElementById("ab-copy").addEventListener("click",function(){
     var g=function(i){return document.getElementById(i).value.trim()};
-    var txt="Psychology in Action 2027 · abstract\nTitle: "+g("ab-title")+"\nAuthor: "+g("ab-name")+" ("+g("ab-role")+", "+g("ab-aff")+")\nEmail: "+g("ab-email")+"\nFormat: "+(document.getElementById("ab-poster").checked?"Poster":"Oral paper")+"\nFocus area: "+g("ab-theme")+"\n\n"+g("ab-text");
-    copy(txt,document.getElementById("ab-msg"),"Abstract copied.");
+    var txt="Title of the paper/poster: "+g("ab-title")+"\nBackground/Context: "+g("ab-bg")+"\nHypotheses/Research Questions: "+g("ab-rq")+"\nMethods: "+g("ab-me")+"\nFindings/Conclusions: "+g("ab-fi")+"\nKeywords: "+g("ab-kw");
+    copy(txt,document.getElementById("ab-msg"),"Abstract copied. Paste it into the abstract form.");
   });
   document.getElementById("ab-clear").addEventListener("click",function(){
-    ab={};store.del(ABS);ids.forEach(function(i){var el=document.getElementById(i);el.value=el.tagName==="SELECT"?el.options[0].value:""});
+    ab={};store.del(ABS);ids.forEach(function(i){document.getElementById(i).value=""});
     document.getElementById("ab-oral").checked=true;count();document.getElementById("ab-msg").textContent="Draft cleared.";
   });
   document.getElementById("navPicks").addEventListener("click",function(){});
@@ -531,6 +623,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   addEventListener("claude:export",function(e){
     e.detail.setRows("#plist",picks.map(function(i){return {"Day":String(dayOf[i]),"Time":byId[i].t,"Session":byId[i].h}}));
   });
+})();
+</script>
+<script>
+(function(){
+  var T=Date.UTC(2027,1,25,3,30,0); // 25 Feb 2027, 09:00 IST (UTC+05:30)
+  var el=function(i){return document.getElementById(i)}, box=document.querySelector(".cd");
+  function p(n){return n<10?"0"+n:""+n}
+  function tick(){
+    var ms=T-Date.now();
+    if(ms<=0){
+      box.innerHTML='<div class="cd-l"><span class="label">Psychology in Action 2027</span><span class="cd-s">25–26 February 2027</span></div><div class="cd-msg">The conference has begun.</div>';
+      clearInterval(iv);return;
+    }
+    var s=Math.floor(ms/1000);
+    el("cd-d").textContent=Math.floor(s/86400);
+    el("cd-h").textContent=p(Math.floor(s%86400/3600));
+    el("cd-m").textContent=p(Math.floor(s%3600/60));
+    el("cd-s").textContent=p(s%60);
+  }
+  var iv=setInterval(tick,1000); tick();
 })();
 </script>
 </body>
