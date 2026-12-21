@@ -144,12 +144,14 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 .focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .focus span{border:var(--rule);padding:8px 12px;font-weight:700;font-size:14px;background:var(--paper)}
 .inst{margin-top:clamp(32px,5vw,64px);border-top:var(--rule);padding-top:clamp(24px,3vw,40px)}
-.inst h3{grid-column:span 4;font-size:clamp(26px,3.2vw,44px);text-transform:uppercase}
+.inst-h{grid-column:span 4}
+.inst-h img{display:block;width:min(100%,240px);height:auto;margin:0 0 18px -8px;mix-blend-mode:multiply}
+.inst h3{font-size:clamp(26px,3.2vw,44px);text-transform:uppercase}
 .inst .col{grid-column:span 4}
 .inst .col .label{display:inline-block;background:var(--ink);color:#fff;padding:6px 10px;margin-bottom:14px}
 .inst .col:nth-of-type(2) .label{background:var(--violet)}
 .inst .col p{font-size:16px;max-width:60ch}
-@media (max-width:900px){.about-l,.about-r,.inst h3,.inst .col{grid-column:1/-1}}
+@media (max-width:900px){.about-l,.about-r,.inst-h,.inst .col{grid-column:1/-1}}
 </style>
 <section class="s" id="about">
   <div class="wrap">
@@ -169,7 +171,7 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
       </aside>
     </div>
     <div class="grid inst" id="university">
-      <h3>About Azim Premji University and the Psychology Programme</h3>
+      <div class="inst-h"><img src="assets/apu-logo.png" width="240" height="118" alt="Azim Premji University logo"><h3>About Azim Premji University and the Psychology Programme</h3></div>
       <div class="col">
         <span class="label">The university</span>
         <p>Established in 2010 by the Azim Premji Foundation, Azim Premji University (APU) is a private, non-profit institution dedicated to social change. It espouses a strong commitment to education, sustainability, and social justice, and offers interdisciplinary programs that prepare students for impactful careers in the social sector.</p>
@@ -511,6 +513,7 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 .plist .pi button:hover{background:var(--red);color:#fff}
 @media (max-width:640px){.plist .pi{grid-template-columns:1fr auto}.plist .pi b{grid-column:1/-1}}
 footer{background:var(--ink);color:var(--paper);padding:28px 0;font-size:14px}
+footer .vc{font-weight:800;font-variant-numeric:tabular-nums;border:2px solid var(--paper);padding:6px 12px}
 footer img{height:48px;width:auto;vertical-align:middle;margin-right:12px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -526,7 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="msg" id="pickMsg" role="status"></p>
   </div>
 </section>
-<footer><div class="wrap"><span><img src="assets/logo.png" alt="" width="47" height="48"><b>Psychology in Action</b> · 2nd edition · 25–26 February 2027</span><span>Psychology Group, School of Humanities and Social Sciences, Azim Premji University, Bengaluru</span></div></footer>
+<footer><div class="wrap"><span><img src="assets/logo.png" alt="" width="47" height="48"><b>Psychology in Action</b> · 2nd edition · 25–26 February 2027</span><span>Psychology Group, School of Humanities and Social Sciences, Azim Premji University, Bengaluru</span><span class="vc" id="visitors" hidden>Visitors <span id="visitorCount">0</span></span></div></footer>
 
 <script>
 (function(){
@@ -654,6 +657,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     el("cd-s").textContent=p(s%60);
   }
   var iv=setInterval(tick,1000); tick();
+})();
+</script>
+<script>
+/* Visitor count, powered by GoatCounter (goatcounter.com).
+   1. Create a free site there and copy its code, e.g. "psychology-in-action".
+   2. Paste the code between the quotes below.
+   3. In GoatCounter: Settings > Site > turn on "Allow adding visitor counts on your website".
+   Until a code is set, nothing is loaded and the counter stays hidden. */
+(function(){
+  var GC_CODE = "vignan";
+  if(!GC_CODE) return;
+  var base = "https://"+GC_CODE+".goatcounter.com";
+  var s=document.createElement("script");
+  s.async=true; s.src="https://gc.zgo.at/count.js"; s.setAttribute("data-goatcounter",base+"/count");
+  document.head.appendChild(s);
+  // Show the site total. GoatCounter caches counts for up to four hours.
+  function show(){
+    fetch(base+"/counter/TOTAL.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      document.getElementById("visitorCount").textContent=d.count;
+      document.getElementById("visitors").hidden=false;
+    }).catch(function(){});
+  }
+  setTimeout(show,1500);
 })();
 </script>
 </body>
