@@ -66,11 +66,12 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:.95;text-wrap:balance
 .hero{border-bottom:var(--rule)}
 .hero .grid{align-items:stretch;row-gap:0}
 .hero-title{grid-column:span 9;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,36px)}
-.hero-logo{grid-column:span 3;display:flex;justify-content:flex-end;align-items:center;padding:clamp(20px,3vw,40px) 0}
-.hero-logo img{width:min(100%,240px);height:auto;display:block}
+.hero-logo{grid-column:span 3;display:flex;justify-content:flex-end;align-items:flex-start;padding:clamp(28px,5vw,64px) 0 clamp(20px,3vw,36px)}
+.hero-logo img{width:min(100%,220px);height:auto;display:block}
 .banner{display:block;width:100%;height:auto;border-top:var(--rule);background:#EBF0EA}
-@media (max-width:860px){.hero-title{grid-column:1/-1;padding-bottom:0}.hero-logo{grid-column:1/-1;justify-content:flex-start;padding:16px 0}.hero-logo img{width:120px}}
-.hero-title h1{font-size:clamp(44px,9.5vw,140px);text-transform:uppercase}
+@media (max-width:860px){.hero .grid{display:flex;flex-direction:column}.hero-logo{order:-1;justify-content:flex-start;padding:20px 0 0}.hero-logo img{width:96px}.hero-title{padding-top:16px;padding-bottom:20px}}
+.hero-title h1{font-size:clamp(38px,8vw,104px);text-transform:uppercase}
+.hero-title{min-width:0}
 .hero-title h1 span{color:var(--violet)}
 .hero-meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;border-top:var(--rule)}
 .hero-meta>div{padding:20px var(--gutter) 24px;border-right:var(--rule)}
@@ -513,7 +514,6 @@ section.s{border-bottom:var(--rule);padding:clamp(40px,6vw,88px) 0}
 .plist .pi button:hover{background:var(--red);color:#fff}
 @media (max-width:640px){.plist .pi{grid-template-columns:1fr auto}.plist .pi b{grid-column:1/-1}}
 footer{background:var(--ink);color:var(--paper);padding:28px 0;font-size:14px}
-footer .vc{font-weight:800;font-variant-numeric:tabular-nums;border:2px solid var(--paper);padding:6px 12px}
 footer img{height:48px;width:auto;vertical-align:middle;margin-right:12px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -529,7 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="msg" id="pickMsg" role="status"></p>
   </div>
 </section>
-<footer><div class="wrap"><span><img src="assets/logo.png" alt="" width="47" height="48"><b>Psychology in Action</b> · 2nd edition · 25–26 February 2027</span><span>Psychology Group, School of Humanities and Social Sciences, Azim Premji University, Bengaluru</span><span class="vc" id="visitors" hidden>Visitors <span id="visitorCount">0</span></span></div></footer>
+<footer><div class="wrap"><span><img src="assets/logo.png" alt="" width="47" height="48"><b>Psychology in Action</b> · 2nd edition · 25–26 February 2027</span><span>Psychology Group, School of Humanities and Social Sciences, Azim Premji University, Bengaluru</span></div></footer>
 
 <script>
 (function(){
@@ -657,29 +657,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     el("cd-s").textContent=p(s%60);
   }
   var iv=setInterval(tick,1000); tick();
-})();
-</script>
-<script>
-/* Visitor count, powered by GoatCounter (goatcounter.com).
-   1. Create a free site there and copy its code, e.g. "psychology-in-action".
-   2. Paste the code between the quotes below.
-   3. In GoatCounter: Settings > Site > turn on "Allow adding visitor counts on your website".
-   Until a code is set, nothing is loaded and the counter stays hidden. */
-(function(){
-  var GC_CODE = "vignan";
-  if(!GC_CODE) return;
-  var base = "https://"+GC_CODE+".goatcounter.com";
-  var s=document.createElement("script");
-  s.async=true; s.src="https://gc.zgo.at/count.js"; s.setAttribute("data-goatcounter",base+"/count");
-  document.head.appendChild(s);
-  // Show the site total. GoatCounter caches counts for up to four hours.
-  function show(){
-    fetch(base+"/counter/TOTAL.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-      document.getElementById("visitorCount").textContent=d.count;
-      document.getElementById("visitors").hidden=false;
-    }).catch(function(){});
-  }
-  setTimeout(show,1500);
 })();
 </script>
 </body>
